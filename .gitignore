@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.preview/
+.openai/
+dist/
+PROJECT_STATUS.md
+site-source.zip

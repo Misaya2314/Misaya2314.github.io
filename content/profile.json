@@ -1,0 +1,26 @@
+{
+  "name": "Misaya2314",
+  "siteTitle": "个人主页",
+  "subtitle": "代码、想法，以及生活的旁注。",
+  "role": "软件开发 · 技术探索",
+  "description": "Misaya2314 的个人主页。记录技术实践、项目与日常随笔。",
+  "intro": "你好，我是 Misaya2314。",
+  "bio": "这里整理我的项目、技术笔记与随笔。我会记录项目的实现过程、学习中遇到的问题，也写一些技术以外的见闻与想法。",
+  "sampleContent": true,
+  "github": "https://github.com/Misaya2314",
+  "email": "",
+  "location": "所在地待补充",
+  "availability": "求职方向待补充",
+  "established": "2026",
+  "updated": "2026-10-27",
+  "siteUrl": "https://misaya2314.github.io",
+  "skills": [
+    { "category": "语言 / LANGUAGES", "items": ["Python", "TypeScript", "SQL"] },
+    { "category": "工具 / TOOLBOX", "items": ["Git", "Linux", "Docker"] },
+    { "category": "关注 / INTERESTS", "items": ["软件工程", "开发工具", "人机交互"] }
+  ],
+  "experience": [
+    { "date": "时间待补充", "title": "工作 / 实习经历", "organization": "公司与岗位待补充", "description": "替换为你的职责、解决过的问题与可以验证的成果。" },
+    { "date": "时间待补充", "title": "教育经历", "organization": "学校与专业待补充", "description": "可补充研究方向、毕业设计、课程项目与相关荣誉。" }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "personal-notebook",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small, deliberately old-fashioned static portfolio and weblog.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "dev": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
