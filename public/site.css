@@ -134,8 +134,11 @@ h1 { font-size: clamp(1.75rem, 3vw, 2.15rem); line-height: 1.45; text-wrap: bala
 .project-entry h3 { margin: 0 0 .35rem; font-size: 1.075rem; line-height: 1.65; }
 .project-entry p { margin: 0; }
 .project-entry .project-stack { margin-top: .4rem; font-size: .875rem; color: var(--muted); }
+.project-stack + p { margin-top: .4rem; }
+.project-links { white-space: nowrap; }
 .sample-label { margin-left: .2em; font: normal .8125rem/1.6 var(--sans); color: var(--muted); white-space: nowrap; }
 .intro + .page-layout .project-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.intro + .page-layout .project-entry:only-child { grid-column: 1 / -1; }
 .intro + .page-layout .project-entry { padding: 0 1.25rem 0 0; border: 0; }
 .intro + .page-layout .project-entry + .project-entry { padding: 0 0 0 1.25rem; border-left: 1px dotted #aab4b6; }
 .sidebar section + section { margin-top: 1.5rem; }
@@ -271,6 +274,12 @@ th { background: var(--wash); font-weight: 500; }
   .section-head { margin-bottom: 5pt; padding: 2pt 0; }
   .section-head h2 { font-size: 12pt; }
   .resume-content .content-section { margin-top: 10pt; }
+  .resume-content { line-height: 1.45; }
+  .resume-content > header { padding-bottom: 5pt; }
+  .resume-content .section-head { margin-bottom: 3pt; }
+  .resume-content .experience-list :is(h3, p) { margin-bottom: 2pt; }
+  .resume-content .info-table :is(th, td) { padding: 3pt 5pt; line-height: 1.4; }
+  .resume-content .info-table tr { break-inside: avoid; }
   .resume-content header h2 { font-size: 18pt; }
   .resume-content .project-entry, .experience-list section { break-inside: avoid; }
   .resume-content .project-entry { padding: 4pt 0; }

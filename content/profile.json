@@ -1,26 +1,78 @@
 {
   "name": "Misaya2314",
   "siteTitle": "个人主页",
-  "subtitle": "代码、想法，以及生活的旁注。",
-  "role": "软件开发 · 技术探索",
-  "description": "Misaya2314 的个人主页。记录技术实践、项目与日常随笔。",
+  "role": "游戏玩法与客户端工具开发 · Unreal Engine / C++",
+  "description": "Misaya2314 的个人主页，收录游戏开发项目、UE 客户端与 AI 应用实习经历，以及技术笔记和随笔。",
   "intro": "你好，我是 Misaya2314。",
-  "bio": "这里整理我的项目、技术笔记与随笔。我会记录项目的实现过程、学习中遇到的问题，也写一些技术以外的见闻与想法。",
-  "sampleContent": true,
+  "bio": "我用 Unreal Engine 和 C++ 做游戏和场景工具，也用 Python 写过文档检索服务。这里放我的作品、开发笔记，以及技术以外的随笔。",
+  "sampleContent": false,
   "github": "https://github.com/Misaya2314",
   "email": "",
-  "location": "所在地待补充",
-  "availability": "求职方向待补充",
-  "established": "2026",
-  "updated": "2026-10-27",
   "siteUrl": "https://misaya2314.github.io",
   "skills": [
-    { "category": "语言 / LANGUAGES", "items": ["Python", "TypeScript", "SQL"] },
-    { "category": "工具 / TOOLBOX", "items": ["Git", "Linux", "Docker"] },
-    { "category": "关注 / INTERESTS", "items": ["软件工程", "开发工具", "人机交互"] }
+    {
+      "category": "编程",
+      "items": [
+        "C++ / C++11、STL 与内存管理",
+        "有 Python、Lua 和 GDScript 使用经验"
+      ]
+    },
+    {
+      "category": "Unreal Engine",
+      "items": [
+        "UE5 蓝图与 C++ 混合开发",
+        "Actor 生命周期与组件系统",
+        "Gameplay Framework",
+        "了解 AIController、行为树和导航系统"
+      ]
+    },
+    {
+      "category": "渲染与资源",
+      "items": [
+        "了解 PBR、阴影贴图和 Lumen 全局光照",
+        "使用 Blender、Photoshop 处理简单模型、UV 与贴图"
+      ]
+    },
+    {
+      "category": "AI 应用",
+      "items": [
+        "FastAPI、LangChain",
+        "基于 Chroma / FAISS 的文档向量检索"
+      ]
+    },
+    {
+      "category": "工程基础",
+      "items": [
+        "Git、Perforce（P4）",
+        "操作系统进程与线程、内存管理",
+        "TCP/IP 与 HTTP"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "organization": "重庆理工大学",
+      "title": "软件工程 · 本科",
+      "date": "2022.06 – 2026.06",
+      "description": "主修数据结构与算法、操作系统、计算机网络、计算机组成原理、数据库系统和面向对象程序设计。"
+    }
   ],
   "experience": [
-    { "date": "时间待补充", "title": "工作 / 实习经历", "organization": "公司与岗位待补充", "description": "替换为你的职责、解决过的问题与可以验证的成果。" },
-    { "date": "时间待补充", "title": "教育经历", "organization": "学校与专业待补充", "description": "可补充研究方向、毕业设计、课程项目与相关荣誉。" }
+    {
+      "organization": "武汉光跃互动科技有限公司",
+      "title": "UE 客户端开发实习",
+      "date": "2026.03 开始",
+      "description": "参与 UE 减面工具开发，从场景和文件夹批量收集静态网格，按模型类型和面数配置减面比例，批量生成 HLOD / LOD。参与 UE 插件配置接入，处理模板加载、版本迁移和 SDK 参数同步。"
+    },
+    {
+      "organization": "重庆云形智控科技有限公司",
+      "title": "AI 软件应用开发实习生",
+      "date": "2025.09 – 2025.12",
+      "description": "在 Flow Mind 智能对话平台负责 RAG 知识库模块。实现 PDF、TXT、DOCX、Markdown 和 HTML 文档解析、分块与向量化，用 Chroma / FAISS 做相似度检索，支持按文档范围筛选、重建和更新索引。参与后端 API 开发，将检索结果接入对话工作台。"
+    }
+  ],
+  "certifications": [
+    "大学英语四级（CET-4）",
+    "日本语能力测试 N2（JLPT N2）"
   ]
 }

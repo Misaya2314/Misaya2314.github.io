@@ -20,8 +20,8 @@ npm run dev
 
 ## 替换个人内容
 
-- `content/profile.json`：姓名、介绍、GitHub、邮箱、技能、经历。`sampleContent` 为 true 时显示示例提示，真实资料补全后可改为 false。
-- `content/projects.json`：项目内容。本站项目是实际实现，其余两个项目为明确标注的示例。填入真实项目后将项目的 `sample` 改为 false。可增加可选的 `repository`、`demo` 外链。
+- `content/profile.json` 保存显示名、简介、技术方向、联系方式、教育、实习、技能和语言证书。`sampleContent` 控制示例履历提示。
+- `content/projects.json` 按展示顺序保存项目。`role` 概括负责的工作，`contributions` 可以逐条展开，`tags` 和 `result` 分别填写技术与成果。`repository` 和 `demo` 可放外链，`demoLabel` 可指定链接文字。
 - `content/posts/*.md`：文章。复制已有文件，修改顶部字段和正文。分类使用“技术”或“随笔”，`sample: true` 表示版式示例；真实文章应改为 false。
 - `public/site.css`：样式与移动端布局。
 - `scripts/views.mjs`：页面结构与模板。
@@ -34,7 +34,7 @@ Markdown 支持标题、普通段落、列表、代码块、引用、表格、�
 
 ## 履历
 
-`resume.html` 从配置和项目内容自动生成，可点击“打印 / 保存 PDF”，使用浏览器的 PDF 功能保存。正式求职前先填写真实经历与联系方式。
+`resume.html` 从配置和项目内容自动生成，可点击“打印 / 保存 PDF”，使用浏览器的 PDF 功能保存。
 
 ## 部署
 
