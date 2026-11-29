@@ -17,7 +17,7 @@ export function createViews({ profile, projects, posts, siteUrl, renderMarkdown 
   ];
   const sample = (item) => item.sample ? '<span class="sample-label">（示例）</span>' : '';
   const notice = (text) => `<p class="content-notice">${esc(text)}</p>`;
-  const section = (id, title, body, more = '') => `<section class="content-section" id="${id}"><h2 class="section-title">${esc(title)}</h2>${body}${more ? `<p class="section-more">${more}</p>` : ''}</section>`;
+  const section = (id, title, body, more = '') => `<section class="content-section" id="${id}"><div class="section-head"><h2>${esc(title)}</h2>${more}</div>${body}</section>`;
   const pageTitle = (title) => `<header class="page-heading"><h1>${esc(title)}</h1></header>`;
   const projectList = (items, current, { showStack = false } = {}) => `<div class="project-list">${items.map((project) => `<article class="project-entry"><h3><a href="${href(current, projectPath(project))}">${esc(project.title)}</a>${sample(project)}</h3><p>${esc(project.description)}</p>${showStack ? `<p class="project-stack">${project.tags.map(esc).join(' · ')}</p>` : ''}</article>`).join('')}</div>`;
 
@@ -26,11 +26,12 @@ export function createViews({ profile, projects, posts, siteUrl, renderMarkdown 
   }
 
   function sidebar(current, article) {
-    if (article) return `<aside class="sidebar">${article.headings.length ? `<section><h2>目录</h2><ol class="toc">${article.headings.map((heading) => `<li><a href="#${heading.id}">${esc(heading.title)}</a></li>`).join('')}</ol></section>` : `<section><h2>文章</h2><a href="${href(current, 'writing.html')}">归档</a></section>`}</aside>`;
+    if (article?.toc) return `<aside class="sidebar toc-sidebar"><section><h2>目录</h2>${article.toc}</section></aside>`;
+    if (article) return `<aside class="sidebar"><section><h2>文章</h2><a href="${href(current, 'writing.html')}">归档</a></section></aside>`;
     return `<aside class="sidebar"><section><h2>联系</h2><ul class="contact-list"><li><a href="${external(profile.github)}" target="_blank" rel="noreferrer">GitHub</a></li>${profile.email ? `<li><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></li>` : ''}<li><a href="${href(current, 'resume.html')}">简历</a></li></ul></section><section><h2>文章</h2><a href="${href(current, 'writing.html')}">归档</a></section></aside>`;
   }
 
-  function shell({ current, title, description = profile.description, active, body, article = null }) {
+  function shell({ current, title, description = profile.description, active, body, lead = '', article = null }) {
     const url = siteUrl ? `${siteUrl}/${current}` : '';
     return `<!doctype html>
 <html lang="zh-CN"><head>
@@ -42,9 +43,10 @@ export function createViews({ profile, projects, posts, siteUrl, renderMarkdown 
   <link rel="alternate" type="application/rss+xml" title="${esc(profile.name)} 的文章" href="${href(current, 'feed.xml')}"><script src="${href(current, 'assets/main.js')}" defer></script>
 </head><body id="top">
   <a class="skip-link" href="#main">跳到正文</a><div class="site">
-    <header class="site-header"><a class="site-name" href="${href(current, 'index.html')}">${esc(profile.name)}</a></header>
-    <nav class="main-nav" aria-label="主导航">${nav.map(([key, target, label]) => `<a href="${href(current, target)}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
-    <div class="page-layout"><main id="main" tabindex="-1">${body}</main>${sidebar(current, article)}</div>
+    <header class="site-header${lead ? ' home-header' : ''}"><a class="site-name" href="${href(current, 'index.html')}">${esc(profile.name)}</a>
+      <nav class="main-nav" aria-label="主导航">${nav.map(([key, target, label]) => `<a href="${href(current, target)}"${active === key ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    </header>
+    <main id="main" tabindex="-1">${lead}<div class="page-layout"><div class="page-content">${body}</div>${sidebar(current, article)}</div></main>
     <footer class="site-footer">${profile.sampleContent ? '<span class="sample-notice">部分内容为示例。</span>' : ''}<nav aria-label="页脚"><a href="${href(current, 'colophon.html')}">关于本站</a> · <a href="${href(current, 'feed.xml')}">RSS</a></nav></footer>
   </div><div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
 </body></html>`;
@@ -54,7 +56,8 @@ export function createViews({ profile, projects, posts, siteUrl, renderMarkdown 
   const experienceList = `<div class="experience-list">${profile.experience.map((item) => `<section><h3>${esc(item.title)}</h3><p>${esc(item.organization)} · ${esc(item.date)}</p><p>${esc(item.description)}</p></section>`).join('')}</div>`;
   const contact = `<div class="table-wrap"><table class="info-table"><tbody><tr><th scope="row">GitHub</th><td><a href="${external(profile.github)}" target="_blank" rel="noreferrer">${esc(profile.name)}</a></td></tr>${profile.email ? `<tr><th scope="row">邮箱</th><td><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></td></tr>` : '<tr><th scope="row">邮箱</th><td>待补充</td></tr>'}<tr><th scope="row">求职方向</th><td>${esc(profile.availability)}</td></tr></tbody></table></div>`;
 
-  const home = `<header class="intro"><h1>${esc(profile.intro)}</h1><p>${esc(profile.bio)}</p></header>${section('projects', '项目', projectList(projects.slice(0, 2), 'index.html'), '<a href="projects.html">全部项目 →</a>')}${section('writing', '近期文章', postTable(posts, 'index.html'))}`;
+  const homeIntro = `<header class="intro"><h1>${esc(profile.intro)}</h1><p>${esc(profile.bio)}</p><img class="workstation" src="assets/workstation.png" width="168" height="108" alt=""></header>`;
+  const home = section('projects', '项目', projectList(projects.slice(0, 2), 'index.html'), '<a href="projects.html">全部项目 <span aria-hidden="true">→</span></a>') + section('writing', '近期文章', postTable(posts, 'index.html'));
 
   function writingPage(current, category = '全部') {
     const items = category === '全部' ? posts : posts.filter((post) => post.category === category);
@@ -66,7 +69,7 @@ export function createViews({ profile, projects, posts, siteUrl, renderMarkdown 
   const resume = `<div class="resume-toolbar">${pageTitle('简历')}<button type="button" class="plain-button" data-print hidden>打印 / 保存 PDF</button></div>${profile.sampleContent ? notice('示例简历') : ''}<div class="resume-content"><header><h2>${esc(profile.name)}</h2><p>${esc(profile.role)}</p><p><a href="${external(profile.github)}">${esc(profile.github)}</a>${profile.email ? ` · ${esc(profile.email)}` : ''}</p></header>${section('profile', '个人简介', `<p>${esc(profile.bio)}</p>`)}${section('skills', '技能', skillTable)}${section('experience', '经历', experienceList)}${section('projects', '项目', projectList(projects, 'resume.html', { showStack: true }))}</div>`;
   const colophon = `${pageTitle('关于本站')}<div class="prose"><p>这里是 ${esc(profile.name)} 的个人主页，用于整理项目、技术文章与随笔。</p><h2>设计</h2><p>布局参考 <a href="https://conclave.cs.tsukuba.ac.jp/" rel="noreferrer">Claus Aranha 的主页</a>，导航、表格和边框参考 <a href="https://usgraphics.com/" rel="noreferrer">U.S. Graphics Company</a>。页面采用白底、灰色栏目、蓝色链接和系统字体。</p><h2>内容与维护</h2><p>文章以 Markdown 保存，个人资料与项目使用配置文件管理，构建后生成独立的 HTML 页面。网站可以部署到静态托管平台。</p><p>当前资料含明确标注的示例，待逐步替换为真实内容。</p></div>`;
   const pages = [
-    { path: 'index.html', title: '首页', active: 'home', body: home },
+    { path: 'index.html', title: '首页', active: 'home', lead: homeIntro, body: home },
     { path: 'projects.html', title: '项目', active: 'projects', body: `${pageTitle('项目')}${projectList(projects, 'projects.html')}` },
     { path: 'writing.html', title: '文章归档', active: 'writing', body: writingPage('writing.html') },
     { path: 'technical.html', title: '技术文章', active: 'technical', body: writingPage('technical.html', '技术') },
@@ -87,8 +90,10 @@ export function createViews({ profile, projects, posts, siteUrl, renderMarkdown 
 
   posts.forEach((post, index) => {
     const current = postPath(post), rendered = renderMarkdown(post.body), next = posts[index + 1];
-    const body = `<header class="article-header"><h1>${esc(post.title)}</h1><p class="article-meta"><time datetime="${post.date}">${post.date}</time>${post.sample ? ' · 示例文章' : ''}</p></header><article class="prose article-body">${rendered.html}</article><nav class="article-pagination" aria-label="文章导航"><a href="${href(current, 'writing.html')}">全部文章</a>${next ? `<a href="${href(current, postPath(next))}">下一篇：${esc(next.title)} →</a>` : ''}</nav>`;
-    pages.push({ path: current, title: post.title, active: post.category === '技术' ? 'technical' : 'essays', body, description: post.summary, article: { ...post, ...rendered } });
+    const toc = rendered.headings.length ? `<ol class="toc">${rendered.headings.map((heading) => `<li><a href="#${heading.id}">${esc(heading.title)}</a></li>`).join('')}</ol>` : '';
+    const compactToc = toc ? `<details class="compact-toc"><summary>目录</summary>${toc}</details>` : '';
+    const body = `<header class="article-header"><h1>${esc(post.title)}</h1><p class="article-meta"><time datetime="${post.date}">${post.date}</time>${post.sample ? ' · 示例文章' : ''}</p>${compactToc}</header><article class="prose article-body">${rendered.html}</article><nav class="article-pagination" aria-label="文章导航"><a href="${href(current, 'writing.html')}">全部文章</a>${next ? `<a href="${href(current, postPath(next))}">下一篇：${esc(next.title)} →</a>` : ''}</nav>`;
+    pages.push({ path: current, title: post.title, active: post.category === '技术' ? 'technical' : 'essays', body, description: post.summary, article: { toc } });
   });
   return { shell, pages };
 }

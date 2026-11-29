@@ -108,7 +108,7 @@ async function page(current, title, active, body, extras = {}) {
   pages.push(current);
 }
 for (const view of views.pages) {
-  await page(view.path, view.title, view.active, view.body, { description: view.description, article: view.article });
+  await page(view.path, view.title, view.active, view.body, { description: view.description, article: view.article, lead: view.lead });
 }
 
 const rssLink = (target) => siteUrl ? `${siteUrl}/${target}` : target;
