@@ -37,6 +37,11 @@ for (const [file, html] of contents) {
   }
 }
 const feed = await readFile(path.join(root, 'feed.xml'), 'utf8');
-if (!feed.startsWith('<?xml') || !feed.includes('<rss') || !feed.includes('<item>')) errors.push('RSS feed is missing entries.');
+if (!feed.startsWith('<?xml') || !feed.includes('<rss') || !feed.includes('<channel>') || !feed.trimEnd().endsWith('</channel></rss>')) {
+  errors.push('RSS feed is missing its channel.');
+}
+const postFiles = await readdir(new URL('../content/posts/', import.meta.url));
+const postCount = postFiles.filter((file) => file.endsWith('.md')).length;
+if ([...feed.matchAll(/<item>/g)].length !== postCount) errors.push('RSS entry count differs from the article count.');
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
 else console.log(`Checked ${pages.length} HTML pages, ${links} local links/assets, unique anchors and RSS. All passed.`);

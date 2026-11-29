@@ -22,7 +22,7 @@ npm run dev
 
 - `content/profile.json` 保存显示名、简介、技术方向、联系方式、教育、实习、技能和语言证书。`sampleContent` 控制示例履历提示。
 - `content/projects.json` 按展示顺序保存项目。`role` 概括负责的工作，`contributions` 可以逐条展开，`tags` 和 `result` 分别填写技术与成果。`repository` 和 `demo` 可放外链，`demoLabel` 可指定链接文字。
-- `content/posts/*.md`：文章。复制已有文件，修改顶部字段和正文。分类使用“技术”或“随笔”，`sample: true` 表示版式示例；真实文章应改为 false。
+- 在 `content/posts/` 新建 Markdown 文件，例如 `first-note.md`。文件名使用小写英文字母、数字或连字符。文件开头用两行 `---` 包住文章信息，各字段各占一行，例如 `title: 第一篇笔记`、`date: 2026-11-29`、`category: 技术` 和 `summary: 一句话摘要`。第二行 `---` 之后写正文。分类可填“技术”或“随笔”。
 - `public/site.css`：样式与移动端布局。
 - `scripts/views.mjs`：页面结构与模板。
 

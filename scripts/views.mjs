@@ -77,11 +77,13 @@ export function createViews({ profile, projects, posts, siteUrl, renderMarkdown 
   const contact = `<div class="table-wrap"><table class="info-table"><tbody><tr><th scope="row">GitHub</th><td><a href="${external(profile.github)}" target="_blank" rel="noreferrer">${esc(profile.name)}</a></td></tr>${profile.email ? `<tr><th scope="row">邮箱</th><td><a href="mailto:${esc(profile.email)}">${esc(profile.email)}</a></td></tr>` : ''}</tbody></table></div>`;
 
   const homeIntro = `<header class="intro"><h1>${esc(profile.intro)}</h1><p>${esc(profile.bio)}</p><img class="workstation" src="assets/workstation.png" width="168" height="108" alt=""></header>`;
-  const home = section('projects', '项目', projectList(projects.slice(0, 2), 'index.html'), '<a href="projects.html">全部项目 <span aria-hidden="true">→</span></a>') + section('writing', '近期文章', postTable(posts, 'index.html'));
+  const recentPosts = posts.length ? section('writing', '近期文章', postTable(posts, 'index.html')) : '';
+  const home = section('projects', '项目', projectList(projects.slice(0, 2), 'index.html'), '<a href="projects.html">全部项目 <span aria-hidden="true">→</span></a>') + recentPosts;
 
   function writingPage(current, category = '全部') {
     const items = category === '全部' ? posts : posts.filter((post) => post.category === category);
     const title = category === '技术' ? '技术文章' : category === '随笔' ? '随笔' : '文章归档';
+    if (items.length === 0) return `${pageTitle(title)}<p>暂无文章。</p>`;
     return `${pageTitle(title)}<div class="writing-tools" data-filter-tools data-default-category="${category}" hidden>${category === '全部' ? '<div class="filter-tabs" role="group" aria-label="按文章分类筛选"><button type="button" data-filter="全部" aria-pressed="true">全部</button><button type="button" data-filter="技术" aria-pressed="false">技术</button><button type="button" data-filter="随笔" aria-pressed="false">随笔</button></div>' : ''}<label class="search-field"><span class="sr-only">搜索文章标题、摘要或标签</span><input id="post-search" type="search" placeholder="搜索文章" autocomplete="off"></label></div><p class="sr-only" id="result-count" role="status" aria-live="polite">${items.length} 篇文章</p>${postTable(items, current, category === '全部')}<div class="empty-state" id="empty-state" hidden><p>没有找到匹配的文章。</p><button class="plain-button" id="reset-search" type="button">清除搜索</button></div>`;
   }
 
